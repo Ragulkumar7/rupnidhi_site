@@ -12,9 +12,9 @@
     style.textContent = [
       '#rn-preview-badge{position:fixed;left:16px;bottom:16px;z-index:2147483647;max-width:calc(100vw - 32px);',
       'background:#111827;color:#fff;font:600 12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;',
-      'padding:10px 14px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.28);display:flex;align-items:center;gap:8px;',
+      'padding:10px 14px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.28);display:flex;align-items:center;flex-wrap:wrap;gap:8px;',
       'letter-spacing:.2px;opacity:.96}',
-      '#rn-preview-badge strong{background:#f59e0b;color:#111827;padding:2px 6px;border-radius:5px;font-size:10px;letter-spacing:.8px}',
+      '#rn-preview-badge strong{background:#f59e0b;color:#111827;padding:2px 6px;border-radius:5px;font-size:10px;letter-spacing:.8px;white-space:nowrap}',
       '#rn-preview-badge a{color:#93c5fd;text-decoration:underline;white-space:nowrap}',
       '.rn-preview-note{margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;color:#065f46;',
       'border:1px solid #a7f3d0;font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}',
@@ -28,8 +28,8 @@
     if (document.getElementById('rn-preview-badge')) return;
     var badge = document.createElement('div');
     badge.id = 'rn-preview-badge';
-    badge.innerHTML = '<strong>PREVIEW</strong><span>Forms send to the live backend.</span>' +
-      '<a href="https://rupnidhi.com" target="_blank" rel="noopener">Open live site</a>';
+    badge.innerHTML = '<strong>DESIGN PREVIEW</strong><span>Not the official website. Official site: ' +
+      '<a href="https://rupnidhi.com" target="_blank" rel="noopener">rupnidhi.com</a></span>';
     document.body.appendChild(badge);
   }
 

@@ -1,8 +1,12 @@
-# Rupnidhi Website
+# Rupnidhi — Design Preview
 
-Marketing website for **Rupnidhi GST billing software and manufacturing ERP**.
+> **This is not the official Rupnidhi website.**
+>
+> This repository is a design preview/prototype created to showcase the proposed website design for Rupnidhi. It is not the production website and is not used for real customer accounts or official business.
+>
+> **Official website: https://rupnidhi.com/**
 
-## Live Website
+## Design Preview
 
 **https://rupnidhisite.vercel.app/**
 
@@ -45,8 +49,12 @@ npx serve .
 
 ## Deployment
 
-The site is deployed on Vercel:
+This design preview is deployed on Vercel:
 
 **https://rupnidhisite.vercel.app/**
 
-The production domain remains **https://rupnidhi.com/**.
+The official and production website is:
+
+**https://rupnidhi.com/**
+
+This preview is not affiliated with the day-to-day operation of the official site. Login, customer accounts, and live business activity remain on **rupnidhi.com**.
