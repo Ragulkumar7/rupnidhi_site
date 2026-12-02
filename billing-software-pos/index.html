@@ -230,6 +230,8 @@
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
@@ -281,7 +283,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img src="../assets/images/image copy.png" alt="Rupnidhi POS Dashboard" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy.png" alt="Rupnidhi POS Dashboard" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
   </section>
@@ -296,7 +298,7 @@
           <p>By integrating customised software features, we allow you to set low-stock alerts and automate reordering processes, ensuring your supply chain remains uninterrupted and your shelves are always optimized.</p>
         </div>
         <div class="feat-visual">
-          <img src="../assets/images/image copy 4.png" alt="Inventory Control" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+          <img src="../assets/images/image copy 4.png" alt="Inventory Control" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
 
@@ -307,7 +309,7 @@
           <p>Our software handles complex tax zones and multi-currency transactions, making it the perfect choice for businesses operating in the Middle East and beyond.</p>
         </div>
         <div class="feat-visual">
-          <img src="../assets/images/image copy 6.png" alt="Tax Compliance" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+          <img src="../assets/images/image copy 6.png" alt="Tax Compliance" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
 
@@ -318,7 +320,7 @@
           <p>View consolidated reports, transfer stock between branches, and maintain uniform pricing across your entire retail network.</p>
         </div>
         <div class="feat-visual">
-          <img src="../assets/images/image copy 2.png" alt="Warehouse Management" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+          <img src="../assets/images/image copy 2.png" alt="Warehouse Management" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
 
@@ -329,7 +331,7 @@
           <p>With our built-in analytics, you can identify trends, manage margins, and make data-driven decisions to boost your profitability.</p>
         </div>
         <div class="feat-visual">
-          <img src="../assets/images/image copy 17.png" alt="Sales Analytics" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+          <img src="../assets/images/image copy 17.png" alt="Sales Analytics" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
 
@@ -463,10 +465,7 @@
           <input type="email" id="email" name="email" placeholder="john@company.com" required />
           
           <label for="mobile">Phone Number</label>
-          <input type="tel" id="mobile" name="mobile" placeholder="Your contact number" required />
-          
-          <label for="password">Create Password</label>
-          <input type="password" id="password" name="password" placeholder="Minimum 8 characters" required />
+          <input type="tel" id="mobile" name="phone" placeholder="Your contact number" required />
           
           <button type="submit" id="submit-btn" class="btn btn-primary">Start Free Trial →</button>
           <div class="form-msg" id="form-msg"></div>
@@ -478,7 +477,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a href="https://rupnidhi.com/" class="footer-logo">
-        <img src="../assets/images/logo.webp" alt="Rupnidhi" onerror="this.src='https://dummyimage.com/40x40/0F172A/fff&text=R'">
+        <img src="../assets/images/logo.webp" alt="Rupnidhi" onerror="this.src='../assets/images/logo.webp'">
         Rupnidhi
       </a>
       <div class="footer-links">
@@ -549,12 +548,12 @@
       btn.textContent   = 'Processing Request...';
 
       try {
-        const res  = await fetch('mailer.php', { method: 'POST', body: new FormData(form) });
+        const res  = await fetch('../send_mail.php', { method: 'POST', body: new FormData(form) });
         const json = await res.json();
 
-        if (json.success) {
+        if (json.success || json.status === 'success') {
           msgEl.className   = 'form-msg success';
-          msgEl.textContent = '✓ ' + json.message;
+          msgEl.textContent = '✓ ' + (json.message || 'Thanks! Your request has been sent.');
           form.reset();
           btn.textContent      = '✓ Request Submitted!';
           btn.style.background = '#10B981'; // Emerald Green
@@ -578,5 +577,6 @@
     }
   </script>
 
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>

@@ -208,13 +208,17 @@
     .footer-links a:hover { color: var(--brand-primary); }
 
   </style>
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="#" class="nav-logo">
-        <img src="./../assets/images/logo.webp" alt="Rupnidhi Logo" onerror="this.src='https://dummyimage.com/40x40/1a0f3d/fff&text=R'">
+        <img src="./../assets/images/logo.webp" alt="Rupnidhi Logo" onerror="this.src='../assets/images/logo.webp'">
         <img src="./../assets/images/name.webp" class="brand-name-img" alt="Rupnidhi Brand Name" onerror="this.style.display='none'">
       </a>
       
@@ -255,7 +259,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img src="./../assets/images/image copy 2.png" alt="Rupnidhi Dashboard" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="./../assets/images/image copy 2.png" alt="Rupnidhi Dashboard" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
   </section>
@@ -312,7 +316,7 @@
           <p>Continually track data, create invoices, and keep an eye on sales from a desktop, laptop, iPad, or smartphone without missing a beat.</p>
         </div>
         <div class="br-visual">
-          <img src="./../assets/images/image copy 17.png" alt="Cloud Access" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+          <img src="./../assets/images/image copy 17.png" alt="Cloud Access" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
 
@@ -323,7 +327,7 @@
           <p>Reduce manual errors and serve your retail customers quickly with a barcode-integrated efficient billing system.</p>
         </div>
         <div class="br-visual">
-          <img src="./../assets/images/image copy 4.png" alt="Fast Billing" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+          <img src="./../assets/images/image copy 4.png" alt="Fast Billing" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
 
@@ -334,7 +338,7 @@
           <p>Get accurate, split data for CGST, SGST, and IGST to ensure smooth and hassle-free tax compliance every month.</p>
         </div>
         <div class="br-visual">
-          <img src="./../assets/images/image copy 6.png" alt="Tax Filing" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+          <img src="./../assets/images/image copy 6.png" alt="Tax Filing" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
     </div>
@@ -448,7 +452,7 @@
           <input type="email" id="email" name="email" placeholder="Enter your email address" required />
           
           <label for="mobile">Mobile Number</label>
-          <input type="tel" id="mobile" name="mobile" placeholder="Enter your 10-digit mobile number" required />
+          <input type="tel" id="mobile" name="phone" placeholder="Enter your 10-digit mobile number" required />
           
           <button type="submit" id="submit-btn">Get GST Software Now →</button>
           <div class="form-msg" id="form-msg"></div>
@@ -531,12 +535,12 @@
       btn.textContent   = 'Sending Request...';
 
       try {
-        const res  = await fetch('mailer.php', { method: 'POST', body: new FormData(form) });
+        const res  = await fetch('../send_mail.php', { method: 'POST', body: new FormData(form) });
         const json = await res.json();
 
-        if (json.success) {
+        if (json.success || json.status === 'success') {
           msgEl.className   = 'form-msg success';
-          msgEl.textContent = '✓ ' + json.message;
+          msgEl.textContent = '✓ ' + (json.message || 'Thanks! Your request has been sent.');
           form.reset();
           btn.textContent      = '✓ Request Submitted!';
           btn.style.background = '#059669'; // Success Green
@@ -560,5 +564,6 @@
     }
   </script>
 
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>

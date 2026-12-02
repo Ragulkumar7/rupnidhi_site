@@ -234,13 +234,15 @@
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="https://rupnidhi.com/" class="nav-logo">
-        <img src="../assets/images/logo.webp" class="logo-icon" alt="Rupnidhi" onerror="this.src='https://dummyimage.com/40x40/0f172a/fff&text=R'">
+        <img src="../assets/images/logo.webp" class="logo-icon" alt="Rupnidhi" onerror="this.src='../assets/images/logo.webp'">
         <img src="../assets/images/name.webp" class="logo-name" alt="Rupnidhi" onerror="this.style.display='none'">
         <span id="nav-fallback" style="display:none">Rupnidhi</span>
       </a>
@@ -294,7 +296,7 @@
   </section>
 
   <div class="hero-visual">
-    <img src="../assets/images/image copy.png" alt="Rupnidhi Wholesale Dashboard" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+    <img src="../assets/images/image copy.png" alt="Rupnidhi Wholesale Dashboard" onerror="this.src='../assets/images/logo.webp'">
   </div>
 
   <section id="features" class="core-features">
@@ -439,10 +441,7 @@
           <input type="email" id="email" name="email" placeholder="name@company.com" required />
           
           <label for="mobile">Phone Number</label>
-          <input type="tel" id="mobile" name="mobile" placeholder="Your contact number" required />
-          
-          <label for="password">Create Password</label>
-          <input type="password" id="password" name="password" placeholder="Must be at least 8 characters" required />
+          <input type="tel" id="mobile" name="phone" placeholder="Your contact number" required />
           
           <button type="submit" id="submit-btn" class="btn btn-dark">Create Free Account</button>
           <div class="form-msg" id="form-msg"></div>
@@ -454,7 +453,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a href="https://rupnidhi.com/" class="footer-logo">
-        <img src="../assets/images/logo.webp" alt="Rupnidhi" onerror="this.src='https://dummyimage.com/40x40/1e1b4b/fff&text=R'">
+        <img src="../assets/images/logo.webp" alt="Rupnidhi" onerror="this.src='../assets/images/logo.webp'">
         Rupnidhi
       </a>
       <div class="footer-links">
@@ -525,12 +524,12 @@
       btn.textContent   = 'Processing...';
 
       try {
-        const res  = await fetch('mailer.php', { method: 'POST', body: new FormData(form) });
+        const res  = await fetch('../send_mail.php', { method: 'POST', body: new FormData(form) });
         const json = await res.json();
 
-        if (json.success) {
+        if (json.success || json.status === 'success') {
           msgEl.className   = 'form-msg success';
-          msgEl.textContent = '✓ ' + json.message;
+          msgEl.textContent = '✓ ' + (json.message || 'Thanks! Your request has been sent.');
           form.reset();
           btn.textContent      = '✓ Account Created!';
           btn.style.background = '#10B981'; 
@@ -554,5 +553,6 @@
     }
   </script>
 
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>

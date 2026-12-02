@@ -85,6 +85,10 @@
             background-size: 1.2em;
         }
     </style>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 </head>
 <body class="antialiased text-gray-800 flex items-center justify-center min-h-screen p-4 lg:p-8 relative">
 
@@ -130,37 +134,37 @@
                     
                     <div class="md:col-span-2">
                         <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Full Name</label>
-                        <input type="text" id="nameField" placeholder="Enter your name" required pattern="^[a-zA-Z\s\.]+$" title="Please enter letters only."
+                        <input type="text" id="nameField" name="name" placeholder="Enter your name" required pattern="^[a-zA-Z\s\.]+$" title="Please enter letters only."
                             class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Email Address</label>
-                        <input type="email" id="emailField" placeholder="email@company.com" required
+                        <input type="email" id="emailField" name="email" placeholder="email@company.com" required
                             class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Phone Number</label>
-                        <input type="tel" id="phoneField" placeholder="+91..." required pattern="^\+?[0-9]{10,15}$" title="Enter a valid phone number (10-15 digits)."
+                        <input type="tel" id="phoneField" name="phone" placeholder="+91..." required pattern="^\+?[0-9]{10,15}$" title="Enter a valid phone number (10-15 digits)."
                             class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Organization</label>
-                        <input type="text" id="orgField" placeholder="Company Name" required pattern="^[a-zA-Z0-9\s\.\-_]+$"
+                        <input type="text" id="orgField" name="organization" placeholder="Company Name" required pattern="^[a-zA-Z0-9\s\.\-_]+$"
                             class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Industry</label>
-                        <input type="text" id="industryField" placeholder="Retail, Tech, etc." pattern="^[a-zA-Z\s]+$"
+                        <input type="text" id="industryField" name="industry" placeholder="Retail, Tech, etc." pattern="^[a-zA-Z\s]+$"
                             class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
                     </div>
 
                     <div class="md:col-span-2">
                         <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Consultation Focus</label>
-                        <select id="focusField" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all cursor-pointer">
+                        <select id="focusField" name="focus" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all cursor-pointer">
                             <option value="Billing">Billing Automation</option>
                             <option value="Workflow">Logic-Driven Workflows</option>
                             <option value="Custom">Custom Enterprise Solution</option>
@@ -169,7 +173,7 @@
 
                     <div class="md:col-span-2">
                         <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Promo Code (Optional)</label>
-                        <input type="text" id="promoField" placeholder="Enter code if any" pattern="^[a-zA-Z0-9]+$"
+                        <input type="text" id="promoField" name="promo" placeholder="Enter code if any" pattern="^[a-zA-Z0-9]+$"
                             class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all uppercase">
                     </div>
                 </div>
@@ -266,5 +270,6 @@
             btn.disabled = false;
         }
     </script>
+  <script src="assets/js/preview.js"></script>
 </body>
 </html>

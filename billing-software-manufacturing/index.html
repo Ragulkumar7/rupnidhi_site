@@ -536,6 +536,8 @@ footer {
   .form-card { padding: 1.5rem; }
 }
 </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
@@ -592,7 +594,7 @@ footer {
 
   <div class="hero-image-wrap">
     <div class="hero-image-frame">
-      <img src="../assets/images/image copy.png" alt="Rupnidhi Manufacturing Dashboard" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+      <img src="../assets/images/image copy.png" alt="Rupnidhi Manufacturing Dashboard" onerror="this.src='../assets/images/logo.webp'">
     </div>
   </div>
 </section>
@@ -628,7 +630,7 @@ footer {
         <a href="#contact" class="btn-primary">Explore Platform →</a>
       </div>
       <div class="split-image">
-        <img src="../assets/images/image copy 4.png" alt="Manufacturing Workflow Software" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy 4.png" alt="Manufacturing Workflow Software" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
   </div>
@@ -671,7 +673,7 @@ footer {
         <a href="#contact" class="btn-primary">See How It Works →</a>
       </div>
       <div class="split-image">
-        <img src="../assets/images/image copy 6.png" alt="Financial Automation" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy 6.png" alt="Financial Automation" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
   </div>
@@ -687,7 +689,7 @@ footer {
         <a href="#contact" class="btn-primary">Start Scaling Today →</a>
       </div>
       <div class="split-image">
-        <img src="../assets/images/image copy 17.png" alt="Scalable Manufacturing Software" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy 17.png" alt="Scalable Manufacturing Software" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
   </div>
@@ -1051,11 +1053,11 @@ document.getElementById('contactForm').addEventListener('submit', async function
   btnText.textContent = 'Sending…';
 
   try {
-    const res  = await fetch('contact.php', { method: 'POST', body: new FormData(this) });
+    const res  = await fetch('../send_mail.php', { method: 'POST', body: new FormData(this) });
     const data = await res.json();
-    if (data.success) {
+    if (data.success || data.status === 'success') {
       alertBox.className  = 'form-alert success';
-      alertBox.textContent = '✓ ' + data.message;
+      alertBox.textContent = '✓ ' + (data.message || 'Thanks! Your request has been sent.');
       this.reset();
     } else {
       alertBox.className  = 'form-alert error';
@@ -1071,5 +1073,6 @@ document.getElementById('contactForm').addEventListener('submit', async function
   alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 </script>
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>

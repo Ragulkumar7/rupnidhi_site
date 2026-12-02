@@ -7,7 +7,7 @@
 <title>UAE VAT Compliant Billing Software | Rupnidhi Customized Solutions</title>
 <meta name="description" content="Streamline your business in the UAE with Rupnidhi’s FTA-compliant billing software. Automate VAT invoicing, manage multi-currency transactions, and scale effortlessly.">
 
-<link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -312,6 +312,8 @@ footer { background: var(--bg-white); border-top: 1px solid var(--border-light);
 .f-links a:hover { color: var(--brand-blue); }
 .f-bottom { text-align: center; font-size: 0.9rem; color: #9ca3af; }
 </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
@@ -365,7 +367,7 @@ footer { background: var(--bg-white); border-top: 1px solid var(--border-light);
       <div class="hero-guarantee"><i class="fa fa-shield-alt"></i> 14-day free trial. No credit card required.</div>
     </div>
     <div class="hero-visual">
-      <img src="../assets/images/image copy.png" alt="UAE Billing Dashboard" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+      <img src="../assets/images/image copy.png" alt="UAE Billing Dashboard" onerror="this.src='../assets/images/logo.webp'">
     </div>
   </div>
 </section>
@@ -401,7 +403,7 @@ footer { background: var(--bg-white); border-top: 1px solid var(--border-light);
         </ul>
       </div>
       <div class="split-visual">
-        <img src="../assets/images/image copy 4.png" alt="Exchange Rate Automation" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy 4.png" alt="Exchange Rate Automation" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
 
@@ -417,7 +419,7 @@ footer { background: var(--bg-white); border-top: 1px solid var(--border-light);
         </ul>
       </div>
       <div class="split-visual">
-        <img src="../assets/images/image copy 6.png" alt="VAT Compliance" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy 6.png" alt="VAT Compliance" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
 
@@ -562,7 +564,7 @@ footer { background: var(--bg-white); border-top: 1px solid var(--border-light);
           </div>
           <div class="form-group">
             <label class="form-label" for="fmobile">Phone Number *</label>
-            <input class="form-input" type="tel" id="fmobile" name="mobile" placeholder="+971 50 000 0000" required/>
+            <input class="form-input" type="tel" id="fmobile" name="phone" placeholder="+971 50 000 0000" required/>
           </div>
           <div class="form-group">
             <label class="form-label" for="fmessage">Requirements *</label>
@@ -583,7 +585,7 @@ footer { background: var(--bg-white); border-top: 1px solid var(--border-light);
   <div class="container">
     <div class="footer-inner">
       <div class="f-logo">
-        <img src="../assets/images/logo.webp" alt="Rupnidhi" onerror="this.src='https://dummyimage.com/40x40/111827/fff&text=R'">
+        <img src="../assets/images/logo.webp" alt="Rupnidhi" onerror="this.src='../assets/images/logo.webp'">
         Rupnidhi
       </div>
       <div class="f-links">
@@ -664,11 +666,11 @@ document.getElementById('contactForm').addEventListener('submit', async function
   btnText.textContent = 'Processing...';
 
   try {
-    const res  = await fetch('contact.php', { method: 'POST', body: new FormData(this) });
+    const res  = await fetch('../send_mail.php', { method: 'POST', body: new FormData(this) });
     const data = await res.json();
-    if (data.success) {
+    if (data.success || data.status === 'success') {
       alertBox.className  = 'form-alert success';
-      alertBox.textContent = data.message;
+      alertBox.textContent = (data.message || 'Thanks! Your request has been sent.');
       alertBox.style.display = 'block';
       this.reset();
     } else {
@@ -686,5 +688,6 @@ document.getElementById('contactForm').addEventListener('submit', async function
   btnText.textContent = 'Submit Request';
 });
 </script>
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>

@@ -915,6 +915,8 @@
       transform: translateY(0);
     }
   </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
@@ -991,7 +993,7 @@
       </div>
 
       <div class="hero-visual">
-        <img src="../assets/images/image copy 2.png" alt="Rupnidhi Dashboard" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80'">
+        <img src="../assets/images/image copy 2.png" alt="Rupnidhi Dashboard" onerror="this.src='../assets/images/logo.webp'">
         <div class="floating-tag tag-1">
           <i class="fa-solid fa-check-circle" style="color: var(--accent-success);"></i>
           GST Verified
@@ -1070,7 +1072,7 @@
           </ul>
         </div>
         <div class="split-visual">
-          <img src="../assets/images/image copy 4.png" alt="POS Interface" onerror="this.src='https://images.unsplash.com/photo-1556740758-90de374c12ad?w=800&q=80'">
+          <img src="../assets/images/image copy 4.png" alt="POS Interface" onerror="this.src='../assets/images/logo.webp'">
         </div>
       </div>
     </div>
@@ -1233,12 +1235,10 @@
             
             <div class="form-group">
               <label for="mobile">Mobile Number</label>
-              <input type="tel" id="mobile" name="mobile" placeholder="+91 98765 43210" required />
+              <input type="tel" id="mobile" name="phone" placeholder="+91 98765 43210" required />
             </div>
             
             <div class="form-group">
-              <label for="password">Password</label>
-              <input type="password" id="password" name="password" placeholder="Create a strong password" required />
             </div>
             
             <button type="submit" id="submit-btn" class="btn btn-secondary">
@@ -1348,12 +1348,12 @@
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
 
       try {
-        const res = await fetch('mailer.php', { method: 'POST', body: new FormData(form) });
+        const res = await fetch('../send_mail.php', { method: 'POST', body: new FormData(form) });
         const json = await res.json();
 
-        if (json.success) {
+        if (json.success || json.status === 'success') {
           msgEl.className = 'form-msg success';
-          msgEl.textContent = '✓ ' + json.message;
+          msgEl.textContent = '✓ ' + (json.message || 'Thanks! Your request has been sent.');
           form.reset();
           btn.innerHTML = '<i class="fa-solid fa-check"></i> Request Submitted!';
           btn.style.background = '#10B981';
@@ -1377,5 +1377,6 @@
     }
   </script>
 
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>

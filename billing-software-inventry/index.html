@@ -291,13 +291,15 @@
     .footer-links a:hover { color: var(--accent-main); }
 
   </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="https://rupnidhi.com/" class="nav-logo">
-        <img src="../assets/images/logo.webp" class="logo-icon" alt="Rupnidhi" onerror="this.src='https://dummyimage.com/40x40/0f172a/fff&text=R'">
+        <img src="../assets/images/logo.webp" class="logo-icon" alt="Rupnidhi" onerror="this.src='../assets/images/logo.webp'">
         <img src="../assets/images/name.webp" class="logo-name" alt="Rupnidhi" onerror="this.style.display='none'">
         <span id="nav-fallback" style="display:none">Rupnidhi</span>
       </a>
@@ -341,7 +343,7 @@
   </section>
 
   <div class="hero-image-wrapper">
-    <img src="../assets/images/image copy 2.png" alt="Rupnidhi Inventory Dashboard" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+    <img src="../assets/images/image copy 2.png" alt="Rupnidhi Inventory Dashboard" onerror="this.src='../assets/images/logo.webp'">
   </div>
 
   <section id="features" class="features-section">
@@ -402,7 +404,7 @@
         <p>Business owners can monitor daily sales, stock movement, and financial reports from a centralized dashboard.</p>
       </div>
       <div class="cloud-image">
-        <img src="../assets/images/image copy 17.png" alt="Cloud Access Across Devices" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy 17.png" alt="Cloud Access Across Devices" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
   </section>
@@ -528,10 +530,7 @@
           <input type="email" id="email" name="email" placeholder="Enter your email address" required />
           
           <label for="mobile">Mobile Number</label>
-          <input type="tel" id="mobile" name="mobile" placeholder="Enter your 10-digit mobile number" required />
-          
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" placeholder="Create a password" required />
+          <input type="tel" id="mobile" name="phone" placeholder="Enter your 10-digit mobile number" required />
           
           <button type="submit" id="submit-btn">Create Free Account →</button>
           <div class="form-msg" id="form-msg"></div>
@@ -543,7 +542,7 @@
   <footer class="footer">
     <div class="container">
       <a href="https://rupnidhi.com/" class="footer-logo">
-        <img src="../assets/logo.webp" alt="Rupnidhi Logo" onerror="this.style.display='none'">
+        <img src="../assets/images/logo.webp" alt="Rupnidhi Logo" onerror="this.style.display='none'">
         Rupnidhi
       </a>
       <div class="footer-links">
@@ -623,12 +622,12 @@
       btn.textContent   = 'Sending Request...';
 
       try {
-        const res  = await fetch('mailer.php', { method: 'POST', body: new FormData(form) });
+        const res  = await fetch('../send_mail.php', { method: 'POST', body: new FormData(form) });
         const json = await res.json();
 
-        if (json.success) {
+        if (json.success || json.status === 'success') {
           msgEl.className   = 'form-msg success';
-          msgEl.textContent = '✓ ' + json.message;
+          msgEl.textContent = '✓ ' + (json.message || 'Thanks! Your request has been sent.');
           form.reset();
           btn.textContent      = '✓ Account Created!';
           btn.style.background = '#059669'; // Emerald Green
@@ -652,5 +651,6 @@
     }
   </script>
 
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>

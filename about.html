@@ -253,6 +253,10 @@
       font-weight: 800;
     }
   </style>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 </head>
 
 <body>
@@ -489,11 +493,12 @@
     </div>
     <div class="callback-body">
       <form action="#" method="POST" class="callback-form">
-        <div class="form-group"><input type="text" placeholder="Company Name *" required></div>
-        <div class="form-group"><input type="email" placeholder="Work Email *" required></div>
-        <div class="form-group"><input type="tel" placeholder="+91 Phone Number *" required></div>
+        <input type="hidden" name="page" value="About Callback">
+        <div class="form-group"><input type="text" name="name" placeholder="Your Name / Company Name *" required></div>
+        <div class="form-group"><input type="email" name="email" placeholder="Work Email *" required></div>
+        <div class="form-group"><input type="tel" name="phone" placeholder="+91 Phone Number *" required></div>
         <div class="form-group">
-          <select required>
+          <select name="industry" required>
             <option value="" disabled selected>Select Industry Type *</option>
             <option value="retail">Retail</option>
             <option value="wholesale">Wholesale</option>
@@ -502,11 +507,7 @@
             <option value="other">Other</option>
           </select>
         </div>
-        <div class="form-group"><textarea placeholder="Elaborate the billing challenges you are looking to solve *" rows="4" required></textarea></div>
-        <div class="form-group captcha-group">
-          <input type="text" placeholder="Enter the captcha" required>
-          <div class="captcha-visual"><span class="captcha-text">36fgy8</span><button type="button" class="captcha-reload" aria-label="Reload Captcha">&#x21bb;</button></div>
-        </div>
+        <div class="form-group"><textarea name="message" placeholder="Elaborate the billing challenges you are looking to solve *" rows="4" required></textarea></div>
         <p class="privacy-disclaimer">By submitting this form, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
         <button type="submit" class="btn-submit-callback">Submit</button>
       </form>
@@ -628,5 +629,6 @@
       requestAnimationFrame(raf);
     });
   </script>
+  <script src="assets/js/preview.js"></script>
 </body>
 </html>

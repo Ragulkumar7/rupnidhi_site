@@ -9,7 +9,7 @@
 
 <link rel="canonical" href="https://rupnidhi.com/uae-billing-software/index.html">
 
-<link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
@@ -339,6 +339,8 @@ footer { background: var(--navy-dark); color: rgba(255,255,255,0.7); padding: 60
 .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
 </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
 </head>
 <body>
 
@@ -391,7 +393,7 @@ footer { background: var(--navy-dark); color: rgba(255,255,255,0.7); padding: 60
 </section>
 
 <div class="hero-dashboard">
-  <img src="../assets/images/image copy.png" alt="UAE Billing Dashboard" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+  <img src="../assets/images/image copy.png" alt="UAE Billing Dashboard" onerror="this.src='../assets/images/logo.webp'">
 </div>
 
 <div class="ticker-wrap">
@@ -471,7 +473,7 @@ footer { background: var(--navy-dark); color: rgba(255,255,255,0.7); padding: 60
         </div>
       </div>
       <div class="split-visual">
-        <img src="../assets/images/image copy 4.png" alt="Customised Billing Workflows" onerror="this.src='https://gogstbill.com/wp-content/uploads/2023/08/iPhone-X-1f-copy.png'">
+        <img src="../assets/images/image copy 4.png" alt="Customised Billing Workflows" onerror="this.src='../assets/images/logo.webp'">
       </div>
     </div>
   </div>
@@ -714,11 +716,11 @@ document.getElementById('contactForm').addEventListener('submit', async function
   btnText.textContent = 'Processing...';
 
   try {
-    const res  = await fetch('contact.php', { method: 'POST', body: new FormData(this) });
+    const res  = await fetch('../send_mail.php', { method: 'POST', body: new FormData(this) });
     const data = await res.json();
-    if (data.success) {
+    if (data.success || data.status === 'success') {
       alertBox.className  = 'form-alert success';
-      alertBox.textContent = '✓ ' + data.message;
+      alertBox.textContent = '✓ ' + (data.message || 'Thanks! Your request has been sent.');
       alertBox.style.display = 'block';
       this.reset();
     } else {
@@ -736,5 +738,6 @@ document.getElementById('contactForm').addEventListener('submit', async function
   btnText.textContent = 'Submit Request →';
 });
 </script>
+  <script src="../assets/js/preview.js"></script>
 </body>
 </html>
